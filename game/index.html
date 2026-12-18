@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — an open-hand card duel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="logo">LANTERN<span class="flame">FALL</span></div>
+    <div class="tagline">an open-hand card duel — both hands face up, no hiding</div>
+    <div id="round-label">ROUND 1</div>
+    <button id="help-button" type="button">How to play</button>
+    <button id="restart-button" type="button">New duel</button>
+  </header>
+
+  <div id="layout">
+    <aside id="side">
+      <section class="panel" id="rival-panel">
+        <h3>🦋 The Moth Keeper</h3>
+        <div class="life-row"><span class="life-num" id="rival-light">20</span><span class="life-word">lantern light</span></div>
+        <div id="rival-light-bar"></div>
+        <div class="lantern-line" id="rival-lanterns"></div>
+      </section>
+      <section class="panel">
+        <h3>Her intent</h3>
+        <div id="intent"></div>
+      </section>
+      <section class="panel" id="log-panel">
+        <h3>Street talk</h3>
+        <div id="log"></div>
+      </section>
+      <section class="panel" id="player-panel">
+        <h3>🏮 You, the Lamplighter</h3>
+        <div class="life-row"><span class="life-num" id="player-light">20</span><span class="life-word">lantern light</span></div>
+        <div id="player-light-bar"></div>
+        <div class="lantern-line" id="player-lanterns"></div>
+      </section>
+      <div class="controls">
+        <button id="end-turn" type="button">End turn — strike! ⚔</button>
+        <button id="discard-button" type="button">Discard picked card → +1 lantern</button>
+        <div class="keys">Mouse: click a card, then a glowing lane.<br>
+        Keys: 1–7 pick · ←→ lane · Enter play · D discard · Space end turn</div>
+      </div>
+    </aside>
+
+    <main id="table">
+      <div class="row-label">🦋 Moth Keeper's hand — <b>face up, read it</b></div>
+      <div class="hand-row" id="rival-hand"></div>
+      <div class="row-label">Her standing cards</div>
+      <div class="board-row" id="rival-board"></div>
+      <div id="divider">✦ BRIDGE · MARKET · SHRINE ✦</div>
+      <div class="board-row" id="player-board"></div>
+      <div class="hand-row" id="player-hand"></div>
+      <div class="row-label">Your hand — <b>click a card, then a lane</b></div>
+    </main>
+  </div>
+
+  <div class="overlay" id="title-overlay">
+    <div class="sheet">
+      <h1>LANTERN<span class="flame">FALL</span></h1>
+      <p class="sub">Dusk on Lantern Street. You and the Moth Keeper each guard a lantern
+      of <b>20 light</b> — and both hands lie <b>face up</b> on the table.
+      No bluffing: the duel is won by reading what is coming and answering it.</p>
+      <div class="suit-legend">
+        <span class="legend-chip" style="border-color:#e2483d;color:#7c1d16">▲ Ember — burn</span>
+        <span class="legend-chip" style="border-color:#2f7fd0;color:#174a7d">● Tide — mend &amp; draw</span>
+        <span class="legend-chip" style="border-color:#3da35d;color:#1d5c33">◆ Thorn — guard</span>
+        <span class="legend-chip" style="border-color:#e8a812;color:#8a5f04">★ Star — lanterns</span>
+      </div>
+      <div class="how">
+        <b>Play</b> cards into the Bridge, Market and Shrine lanes with lanterns (the gold cost).
+        <b>End turn</b> and every standing card strikes down its lane: ⚔ power into the card
+        facing it, or into her light if the lane is open. Two cards of one suit
+        <b>resonate</b> for +1 ⚔ each. Discard a card for +1 lantern when the perfect
+        answer is one light too dear. Snuff her lantern to <b>0</b> before she snuffs yours.
+      </div>
+      <button class="big-button" id="start-button" type="button">🏮 Light the lanterns — play</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="end-overlay">
+    <div class="sheet">
+      <h2 id="end-title">VICTORY</h2>
+      <p class="sub" id="end-text"></p>
+      <div class="final-score" id="final-score"></div>
+      <button class="big-button" id="again-button" type="button">Duel again</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="help-overlay">
+    <div class="sheet">
+      <h2>How to play</h2>
+      <div class="how">
+        <b>Goal:</b> reduce the Moth Keeper's lantern light from 20 to 0.<br>
+        <b>Your turn:</b> lanterns refill and grow by 1 each round (up to 8). Click a card in
+        your hand, then a glowing lane to play it. Its suit ability fires at once —
+        Ember sparks her light, Tide mends or draws, Thorn shields, Star lights lanterns
+        or blesses. <b>Discard</b> a picked card for +1 lantern.<br>
+        <b>Strike:</b> End turn and each of your standing cards deals its ⚔ power down its
+        lane. Block her lanes or she does the same to you.<br>
+        <b>Resonance:</b> two standing cards of one suit each gain +1 ⚔.<br>
+        <b>Read her:</b> her hand is face up and her intent is announced — counter the
+        lane she names, or race her before the card she is saving for lands.
+      </div>
+      <button class="big-button" id="help-close" type="button">Back to the duel</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
